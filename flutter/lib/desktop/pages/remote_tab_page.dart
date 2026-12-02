@@ -63,6 +63,13 @@ class _ConnectionTabPageState extends State<ConnectionTabPage> {
     _isScreenRectSet = screenRect != null;
     _display = display as int?;
     tryMoveToScreenAndSetFullscreen(screenRect);
+    if (screenRect == null) {
+      // Self-hosted build: every remote session opens full screen. The toolbar's
+      // fullscreen button still switches back to a window.
+      Future.delayed(const Duration(milliseconds: 500), () {
+        if (stateGlobal.fullscreen.isFalse) stateGlobal.setFullscreen(true);
+      });
+    }
     if (peerId != null) {
       ConnectionTypeState.init(peerId!);
       tabController.onSelected = (id) {
